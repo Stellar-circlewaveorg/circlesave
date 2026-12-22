@@ -1,6 +1,8 @@
 extern crate std;
 
 mod forming;
+mod guarantee;
+mod limits;
 mod settlement;
 
 use crate::{CircleContract, CircleContractClient, CircleStatus, MemberStatus};
@@ -34,7 +36,21 @@ pub fn invite_hash(env: &Env) -> BytesN<32> {
 
 impl<'a> Setup<'a> {
     pub fn new() -> Self {
-        let env = Env::default();
+        Self::build(None)
+    }
+
+    /// Use the compiled contract instead of the native one, so that resource
+    /// measurements include the Wasm VM.
+    pub fn with_wasm(wasm: &[u8]) -> Self {
+        Self::build(Some(wasm))
+    }
+
+    fn build(wasm: Option<&[u8]>) -> Self {
+        // Same as Env::default() (mainnet resource limits enforced), without
+        // writing a snapshot file for every test.
+        let env = Env::new_with_config(soroban_sdk::testutils::EnvTestConfig {
+            capture_snapshot_at_drop: false,
+        });
         env.mock_all_auths();
         env.ledger().set_timestamp(1_800_000_000);
         let issuer = Address::generate(&env);
@@ -46,7 +62,10 @@ impl<'a> Setup<'a> {
             .set_flag(soroban_sdk::testutils::IssuerFlags::RevocableFlag);
         let token = TokenClient::new(&env, &asset.address());
         let sac = StellarAssetClient::new(&env, &asset.address());
-        let contract = env.register(CircleContract, ());
+        let contract = match wasm {
+            Some(bytes) => env.register(bytes, ()),
+            None => env.register(CircleContract, ()),
+        };
         let client = CircleContractClient::new(&env, &contract);
         Setup {
             env,

@@ -41,6 +41,8 @@ jobs:
           stellar --version
       - name: Build contract
         run: stellar contract build
+      - name: Resource limits of the largest circle (compiled Wasm)
+        run: cargo test --package circlesave-circle wasm_limits -- --ignored --nocapture
       - name: Upload wasm
         uses: actions/upload-artifact@v7
         with:

@@ -18,3 +18,8 @@ lto = true
 [profile.release-with-logs]
 inherits = "release"
 debug-assertions = true
+
+# The Soroban host is slow unoptimized; optimize dependencies in test builds
+# so the guarantee test runs thousands of circles in reasonable time.
+[profile.dev.package."*"]
+opt-level = 3
