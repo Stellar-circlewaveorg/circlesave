@@ -1,0 +1,34 @@
+name: Keeper (testnet)
+
+# Settles every CircleSave round on testnet whose deadline has passed.
+# Settling is open to anyone; this job is a convenience, not a trusted role.
+# It needs the KEEPER_SECRET Actions secret: a low-balance testnet key (scripts/src/keeper-key.ts).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:sdk
+      - name: Settle due rounds
+        run: pnpm --filter @circlesave/keeper start
+        env:
+          KEEPER_SECRET: ${{ secrets.KEEPER_SECRET }}

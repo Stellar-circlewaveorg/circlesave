@@ -48,3 +48,38 @@ jobs:
         with:
           name: circle-wasm
           path: target/wasm32v1-none/release/circlesave_circle.wasm
+
+  js:
+    name: TypeScript (lint, typecheck, unit tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build SDK
+        run: pnpm run build:sdk
+      - name: Lint
+        run: pnpm -r run lint
+      - name: Typecheck
+        run: pnpm -r run typecheck
+      - name: Unit tests
+        run: pnpm -r run test
+      - name: Build web app
+        run: pnpm --filter web run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Install Playwright browser
+        run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Playwright (desktop and phone)
+        run: pnpm --filter web exec playwright test --trace off
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: apps/web/test-results

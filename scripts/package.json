@@ -10,6 +10,7 @@
     "demo": "tsx src/demo.ts",
     "seed": "tsx src/seed.ts",
     "smoke": "tsx src/smoke.ts",
+    "keeper-key": "tsx src/keeper-key.ts",
     "e2e:testnet": "tsx src/e2e-testnet.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
