@@ -1,0 +1,42 @@
+name: Live testnet
+
+# Tests against the real Stellar testnet. Kept out of CI because they depend on the network
+# and Friendbot, and because the full circle takes about four hours (one-hour minimum rounds).
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke (deployed contract matches the SDK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:sdk
+      - run: pnpm --filter @circlesave/scripts run smoke
+
+  full-circle:
+    name: Four wallets, one default
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:sdk
+      - run: pnpm --filter @circlesave/scripts run e2e:testnet
