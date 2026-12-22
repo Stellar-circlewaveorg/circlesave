@@ -13,7 +13,7 @@ function flatten(t: Tree, prefix = ""): Record<string, string> {
   return out;
 }
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+const variables = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe("translations", () => {
   const e = flatten(en as Tree);
@@ -23,8 +23,8 @@ describe("translations", () => {
     expect(Object.keys(f).sort()).toEqual(Object.keys(e).sort());
   });
 
-  it("every message uses the same placeholders in both languages", () => {
-    for (const k of Object.keys(e)) expect(placeholders(f[k] ?? ""), k).toEqual(placeholders(e[k]));
+  it("every message uses the same {variables} in both languages", () => {
+    for (const k of Object.keys(e)) expect(variables(f[k] ?? ""), k).toEqual(variables(e[k]));
   });
 
   it("no message is empty", () => {

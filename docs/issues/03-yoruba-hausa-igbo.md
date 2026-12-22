@@ -26,7 +26,7 @@ The app is available in English and French. Languages are listed in `LOCALES` in
 
 ## How to test
 
-`pnpm --filter web test` (key and placeholder parity). Switch language in the header and walk through `/`, `/create`, `/join/4#s=...` from the seed script, `/circle/1` and `/demo` on a phone screen.
+`pnpm --filter web test` (same keys and {variables} in every language). Switch language in the header and walk through `/`, `/create`, `/join/4#s=...` from the seed script, `/circle/1` and `/demo` on a phone screen.
 
 ## Before you start
 

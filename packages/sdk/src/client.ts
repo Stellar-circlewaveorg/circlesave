@@ -42,7 +42,7 @@ export interface InvokeOptions {
   onStage?: (s: Stage) => void;
 }
 
-/** A valid placeholder source for read-only simulation; it never signs or pays. */
+/** A fixed, valid source account for read-only simulation; it never signs or pays. */
 const SIM_SOURCE = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
 
 export class NetworkError extends Error {

@@ -128,7 +128,7 @@ export function Field({
 }
 
 export const inputClass =
-  "block min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-400 aria-[invalid=true]:border-red-500";
+  "block min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-stone-900 aria-[invalid=true]:border-red-500";
 
 export function CopyButton({ text, label }: { text: string; label?: string }) {
   const { t } = useI18n();
