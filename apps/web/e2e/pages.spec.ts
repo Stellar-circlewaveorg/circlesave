@@ -58,6 +58,11 @@ test("the demo plays without a wallet", async ({ page }) => {
   await page.getByRole("button", { name: "Next step" }).click();
   await expect(page.getByText(/^Step 2 of \d+/)).toBeVisible();
   await expect(page.getByRole("link", { name: "View on explorer" }).first()).toHaveAttribute("href", /stellar\.expert\/explorer\/testnet\/tx\//);
+  // Choosing a step from the list brings its explanation into view.
+  const steps = page.getByRole("listitem").getByRole("button");
+  const last = (await steps.count()) - 1;
+  await steps.nth(last).click();
+  await expect(page.getByText(new RegExp(`^Step ${last + 1} of`))).toBeInViewport();
 });
 
 test("create asks for a wallet before submitting", async ({ page }) => {

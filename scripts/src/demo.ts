@@ -2,7 +2,7 @@
 //
 // Round 1: everyone pays; Amara (first in line, no collateral) receives with
 //          most of the pot held back.
-// Round 2: Amara stops paying. After the deadline her payment is covered
+// Round 2: Amara stops paying. After the deadline the payment is covered
 //          from what was held back; Bayo receives.
 // Round 3: Amara still does not pay (covered again) and Dami, who has not
 //          received yet, also stops paying. Dami's 4 USDC collateral is not

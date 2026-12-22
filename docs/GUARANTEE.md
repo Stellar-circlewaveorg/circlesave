@@ -25,9 +25,9 @@ The held-back money is the recipient's own. It is returned when the circle ends,
 payments it had to cover. A recipient who keeps paying gets all of it back.
 
 Example from the demo circle (4 people, 10 USDC each round): in round 1 Amara collects a pot of
-40 USDC but still owes 3 × 10 = 30 USDC and has no collateral, so 30 USDC is held back and she
-receives 10 USDC now. When she later stops paying, each missed payment is taken from those 30 USDC
-and nobody else is short.
+40 USDC but still owes 3 × 10 = 30 USDC and has no collateral, so 30 USDC is held back and Amara
+receives 10 USDC now. When Amara later stops paying, each missed payment is taken from those 30
+USDC and nobody else is short.
 
 Adding collateral up front, or taking a later turn, reduces what is held back.
 

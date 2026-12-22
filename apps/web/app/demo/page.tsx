@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { explorerTx } from "@circlesave/sdk";
 import { DEPLOYMENT, NETWORK } from "@/lib/config";
 import { useI18n, type MessageKey } from "@/lib/i18n";
@@ -20,6 +20,7 @@ export default function DemoPage() {
   const steps = demo?.steps ?? [];
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const stepRef = useRef<HTMLParagraphElement>(null);
   const id = demo ? BigInt(demo.circleId) : null;
   const { load, refresh } = useCircle(id);
 
@@ -58,7 +59,7 @@ export default function DemoPage() {
         <h2 id="player" className="sr-only">
           {t("demo.title")}
         </h2>
-        <p className="text-sm text-stone-600" aria-live="polite">
+        <p ref={stepRef} className="scroll-mt-4 text-sm text-stone-600" aria-live="polite">
           {t("demo.step", { n: i + 1, total: steps.length })}
           {step.round ? ` · ${t("common.round", { n: step.round })}` : ""}
           {` · ${date(Math.floor(Date.parse(step.at) / 1000))}`}
@@ -101,6 +102,7 @@ export default function DemoPage() {
                 onClick={() => {
                   setPlaying(false);
                   setI(n);
+                  stepRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
                 aria-current={n === i ? "step" : undefined}
                 className={`w-full rounded px-2 py-1 text-left ${n === i ? "bg-emerald-100 font-semibold" : n < i ? "text-stone-500" : ""} hover:bg-stone-100`}
