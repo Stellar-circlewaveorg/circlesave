@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CircleError, NetworkError, type Circle, type RoundRecord, type Stage, type TxResult } from "@circlesave/sdk";
+import { CircleError, FeeTooHighError, formatAmount, NetworkError, type Circle, type RoundRecord, type Stage, type TxResult } from "@circlesave/sdk";
 import { circleClient } from "./config";
 import { useI18n, type MessageKey } from "./i18n";
 
@@ -91,7 +91,8 @@ export function useTx() {
   return { tx, run, reset };
 }
 
-export function errorMessage(e: unknown, t: (k: MessageKey) => string): string {
+export function errorMessage(e: unknown, t: (k: MessageKey, vars?: Record<string, string | number>) => string): string {
+  if (e instanceof FeeTooHighError) return t("common.feeTooHigh", { fee: formatAmount(e.fee, 2) });
   if (e instanceof CircleError) return t(`errors.${e.errorName}` as MessageKey);
   if (e instanceof NetworkError) return `${t("common.networkError")} (${e.message})`;
   const msg = e instanceof Error ? e.message : String(e);

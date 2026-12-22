@@ -16,7 +16,8 @@
     "networkError": "Could not reach the Stellar network. Check your connection and try again.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "There is nothing at this address.",
-    "home": "Go home"
+    "home": "Go home",
+    "feeTooHigh": "The network fee for this is {fee} XLM right now, more than one transaction can carry. Storage fees on the test network change with its total size; please try again later."
   },
   "nav": {
     "create": "Start a circle",

@@ -40,6 +40,32 @@ export type Stage = "preparing" | "restoring" | "signing" | "sending" | "confirm
 
 export interface InvokeOptions {
   onStage?: (s: Stage) => void;
+  /** Refuse to sign if the total network fee (stroops) would be higher than this. */
+  maxFee?: bigint;
+}
+
+/** Most a single transaction's fee can be: the fee field is an unsigned 32-bit number of stroops. */
+export const MAX_TX_FEE = 4_294_967_295n;
+
+/**
+ * The network fee is higher than the caller allowed, or than one transaction can carry.
+ * Storage rent on Stellar rises with the network's total state size, so this can change by the hour.
+ */
+export class FeeTooHighError extends Error {
+  readonly fee: bigint;
+  readonly limit: bigint;
+  constructor(fee: bigint, limit: bigint) {
+    super(`network fee ${fee} stroops is above the limit of ${limit}`);
+    this.name = "FeeTooHighError";
+    this.fee = fee;
+    this.limit = limit;
+  }
+}
+
+/** Throw FeeTooHighError if `fee` is over the caller's cap or the network's per-transaction maximum. */
+export function checkFee(fee: bigint, maxFee?: bigint) {
+  const limit = maxFee !== undefined && maxFee < MAX_TX_FEE ? maxFee : MAX_TX_FEE;
+  if (fee > limit) throw new FeeTooHighError(fee, limit);
 }
 
 /** A fixed, valid source account for read-only simulation; it never signs or pays. */
@@ -318,6 +344,7 @@ export class CircleClient {
         await this.restore(signer, sim.restorePreamble.transactionData.build(), sim.restorePreamble.minResourceFee, opts);
         continue;
       }
+      checkFee(BigInt(this.fee) + BigInt(sim.minResourceFee), opts.maxFee);
       const prepared = rpc.assembleTransaction(tx, sim).build();
       return this.signAndSend(signer, prepared.toXDR(), opts, decode);
     }
@@ -326,7 +353,9 @@ export class CircleClient {
 
   private async restore(signer: Signer, data: xdr.SorobanTransactionData, minFee: string, opts: InvokeOptions) {
     const account = await this.server.getAccount(signer.address);
-    const fee = (BigInt(this.fee) + BigInt(minFee)).toString();
+    const total = BigInt(this.fee) + BigInt(minFee);
+    checkFee(total, opts.maxFee);
+    const fee = total.toString();
     const tx = new TransactionBuilder(account, { fee, networkPassphrase: this.network.networkPassphrase })
       .setSorobanData(data)
       .addOperation(Operation.restoreFootprint({}))

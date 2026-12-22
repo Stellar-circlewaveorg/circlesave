@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { CircleError, type Circle, type CircleClient, type Signer } from "@circlesave/sdk";
+import { CircleError, FeeTooHighError, type Circle, type CircleClient, type Signer } from "@circlesave/sdk";
 import { dueCircles, runKeeper } from "../src/keeper.js";
 
 const circle = (id: number, status: Circle["status"], deadline: number): Circle => ({
@@ -38,15 +38,17 @@ describe("runKeeper", () => {
   }
 
   it("settles due circles, skips ones settled by someone else, and reports failures", async () => {
-    const circles = [circle(1, "Active", 10), circle(2, "Active", 10), circle(3, "Active", 10), circle(4, "Active", 999)];
+    const circles = [circle(1, "Active", 10), circle(2, "Active", 10), circle(3, "Active", 10), circle(4, "Active", 999), circle(5, "Active", 10)];
     const client = fakeClient(circles, async (id) => {
       if (id === 2n) throw new CircleError(18);
       if (id === 3n) throw new Error("rpc down");
+      if (id === 5n) throw new FeeTooHighError(300n, 100n);
       return { hash: `h${id}` };
     });
     const r = await runKeeper(client, signer, { now: 100, batch: 3 });
-    expect(r.scanned).toBe(4);
-    expect(r.due).toBe(3);
+    expect(r.scanned).toBe(5);
+    expect(r.due).toBe(4);
+    expect(r.deferred).toEqual([{ id: "5", fee: 300n }]);
     expect(r.settled).toEqual([{ id: "1", round: 1, hash: "h1" }]);
     expect(r.skipped).toEqual([{ id: "2", reason: "NotDue" }]);
     expect(r.failed).toEqual([{ id: "3", error: "rpc down" }]);

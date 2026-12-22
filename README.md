@@ -96,10 +96,13 @@ pnpm --filter @circlesave/scripts run seed
 
 It prints an invite link for `http://localhost:3000`.
 
-Contract tests:
+Contract tests, and a build that reproduces the deployed Wasm (its SHA-256 is the Wasm hash above,
+`3a01ed68…6b67`):
 
 ```bash
 cargo test
+stellar contract build
+sha256sum target/wasm32v1-none/release/circlesave_circle.wasm
 ```
 
 ## Architecture
@@ -185,6 +188,12 @@ testnet tests run weekly in a separate workflow.
   amount before anyone agrees.
 - **A member removed before their turn loses what they paid in.** The app shows this maximum before
   anyone agrees.
+- **Network fees can be high on testnet.** Calls that store new data or let it grow (`create`,
+  `join`, a settlement) pay storage rent, which rose sharply on testnet during 22 December 2026: a
+  `create` cost 266.67 XLM that morning and a late settlement 227.51 XLM that evening, while a
+  payment cost 0.001 XLM. The contract keeps data alive 120 days at a time, which multiplies this;
+  [issue 19](docs/issues/19-lower-storage-rent.md) has a tested fix for the next deployment.
+  [Measured fees](docs/LIMITS.md#network-fees).
 - **Up to 20 members per circle**, so that settlement fits in one transaction
   ([measured](docs/LIMITS.md)).
 - **French has not been reviewed by a native speaker** and is marked as needing review.

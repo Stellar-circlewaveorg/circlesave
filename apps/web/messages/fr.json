@@ -16,7 +16,8 @@
     "networkError": "Impossible de joindre le réseau Stellar. Vérifiez votre connexion et réessayez.",
     "notFoundTitle": "Page introuvable",
     "notFoundBody": "Il n'y a rien à cette adresse.",
-    "home": "Accueil"
+    "home": "Accueil",
+    "feeTooHigh": "Les frais de réseau pour cette action sont actuellement de {fee} XLM, plus qu'une seule transaction ne peut en porter. Les frais de stockage du réseau de test varient selon sa taille totale ; réessayez plus tard."
   },
   "nav": {
     "create": "Créer une tontine",

@@ -117,3 +117,16 @@ needs no environment variables; the contract comes from `deployments/testnet.jso
 10.28.0 (`packageManager`), TypeScript 6.0.3 (the newest that typescript-eslint 8 supports).
 
 **29. MIT licence, copyright "CircleSave contributors".**
+
+**30. Storage kept alive 120 days on each use; to be shortened.** The deployed contract extends
+every entry it touches to 120 days, chosen so a circle with the longest round (92 days) never
+expires between rounds. Measured on testnet, this prepays far more rent than most circles need,
+and rent rose sharply during 22 December 2026. A week-at-a-time policy was written and tested but
+could not be deployed that day (uploading the Wasm cost more than one transaction's maximum fee),
+so the source still matches the deployed Wasm and the change is
+[issue 19](issues/19-lower-storage-rent.md).
+
+**31. Fee limits.** The SDK refuses to build a transaction whose fee is above the per-transaction
+maximum or the caller's `maxFee`, with an error the app shows in plain words. The keeper uses a
+limit of 25 XLM per settlement (`KEEPER_MAX_FEE_XLM`) so a fee spike cannot drain its low-balance
+key; settlements over it are reported as warnings, not failures, because anyone can still settle.

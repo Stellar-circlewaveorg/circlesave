@@ -92,3 +92,15 @@ describe("cursorLedger", () => {
     expect(cursorLedger("garbage")).toBe(Number.MAX_SAFE_INTEGER);
   });
 });
+
+describe("checkFee", () => {
+  it("allows fees up to the cap and the per-transaction maximum", async () => {
+    const { checkFee, FeeTooHighError, MAX_TX_FEE } = await import("../src/client.js");
+    expect(() => checkFee(100n, 100n)).not.toThrow();
+    expect(() => checkFee(MAX_TX_FEE)).not.toThrow();
+    expect(() => checkFee(101n, 100n)).toThrow(FeeTooHighError);
+    expect(() => checkFee(MAX_TX_FEE + 1n)).toThrow(FeeTooHighError);
+    // A cap above the network maximum still cannot exceed it.
+    expect(() => checkFee(MAX_TX_FEE + 1n, MAX_TX_FEE * 2n)).toThrow(FeeTooHighError);
+  });
+});

@@ -19,8 +19,9 @@ guarantee re-proved and tested. **Easier, lighter use:** passkey smart-wallet si
 offline-friendly circle page (09), local-currency display with source and time (10), templates
 (15), a printable agreement (08), CSV export (16) and a low-bandwidth audit (18). **Safety
 engineering:** a coverage-guided fuzz target for settlement (17), a resource-cost regression check
-in CI (14), a screen-reader review (13) and verifiable payment-streak badges (11). The first issues
-to open are 03, 14, 17 and 01. Full text of all 18 is in [`docs/issues/`](issues).
+in CI (14), a screen-reader review (13) and verifiable payment-streak badges (11). A nineteenth issue,
+measured on testnet, cuts storage rent by keeping data alive a week at a time (19). The first
+issues to open are 19, 03, 14 and 17. Full text of all 19 is in [`docs/issues/`](issues).
 
 ## Previous participation
 

@@ -81,6 +81,11 @@ This creates an account funded with 50 XLM by the deployer and stores its secret
 node -e 'process.stdout.write(require("./.secrets/testnet-keys.json").keeper)' | gh secret set KEEPER_SECRET
 ```
 
+Each settlement is capped at 25 XLM of network fees (`KEEPER_MAX_FEE_XLM`). On testnet, storage
+rent can push a settlement above that (see [LIMITS.md](LIMITS.md#network-fees)); such rounds are
+left for a later run and shown as warnings in the job summary, and anyone can still settle them
+from the circle page. Top the key up from the deployer if fees stay high.
+
 Run it by hand with `pnpm keeper` (uses `KEEPER_SECRET` from `.env`), or list due rounds without
 sending anything with `pnpm --filter @circlesave/keeper start --dry-run`.
 
