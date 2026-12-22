@@ -479,3 +479,45 @@ fn storage_ttl_is_extended_on_use() {
         "circle entry should live about 120 days, got {ttl}"
     );
 }
+
+/// Shared test vector: packages/sdk/test/terms.test.ts asserts the same hash,
+/// so the app and the contract agree on what members confirm.
+pub const TERMS_VECTOR_HEX: &str =
+    "b4a05eaa55dab2e64e800e247b9e673bff112bc10a7fa2da4d959a47b61087e8";
+
+#[test]
+fn terms_hash_test_vector() {
+    use soroban_sdk::xdr::ToXdr;
+    let env = Env::default();
+    let terms = crate::Terms {
+        circle_id: 7,
+        token: Address::from_str(
+            &env,
+            "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        ),
+        contribution: 100_000_000,
+        round_secs: 604_800,
+        size: 3,
+        order: Vec::from_array(
+            &env,
+            [
+                Address::from_str(
+                    &env,
+                    "GDDOA7B6KNRVFIU25JHINASNN2FHVFEV3LWFBAUOGLTNHA6ZXX5SPY4W",
+                ),
+                Address::from_str(
+                    &env,
+                    "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+                ),
+                Address::from_str(
+                    &env,
+                    "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                ),
+            ],
+        ),
+    };
+    let h = env.crypto().sha256(&terms.to_xdr(&env)).to_array();
+    let hex: std::string::String = h.iter().map(|b| std::format!("{b:02x}")).collect();
+    std::println!("terms vector: {hex}");
+    assert_eq!(hex, TERMS_VECTOR_HEX);
+}

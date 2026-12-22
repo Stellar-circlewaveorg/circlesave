@@ -1,0 +1,174 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "contractId": "CCEOHPKIYI3CEIH2DOZXRGKZF5SAHKU5YFKDVNQIAZU7PQDGAPYZEN4O",
+  "wasmHash": "3a01ed68f41db58e5aecdd70a0b8073b5ba23fab00061b48a2294581e0cd6b67",
+  "deployer": "GACRIMM7NEFNS57OUSIDOITOBNVKBUKG3A5AM4MPKN6UP23YL3P2NLZO",
+  "token": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "contract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "deployedAt": "2026-12-22T05:53:33.342Z",
+  "transactions": {
+    "upload": "75cc9a292bd542dfaae71c0e54d40fe2677a8cb2dea0d32c318d91efb8998dca",
+    "deploy": "f85a90531972105656563dee6b7e23a32609e1da1a0bc20f948acca2716af297"
+  },
+  "demo": {
+    "circleId": "1",
+    "contribution": "100000000",
+    "roundSecs": 3600,
+    "members": [
+      {
+        "name": "Amara",
+        "address": "GAPNM4WOIPESWHQ4HWIXMGEQH45GWYCJNQBVW2NFTELEFUGBPEAVWQYZ",
+        "collateral": "0"
+      },
+      {
+        "name": "Bayo",
+        "address": "GATKWNDNHWAXVMVMYSADDSKPD27HMPGVFBXIADBFUGLQQGGKIUIDMHZS",
+        "collateral": "0"
+      },
+      {
+        "name": "Chika",
+        "address": "GA2FZXTGFMXYVOKVVJNN4ZXGQJMSM5WYMY5DBHSQHP3QBWEPCL7VAKSB",
+        "collateral": "0"
+      },
+      {
+        "name": "Dami",
+        "address": "GCRZO3L7MLSYBIWCZDOGI6BNSOAMD3LPY4THLF3ZEM5H7IXYCQ4AE4CU",
+        "collateral": "40000000"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "create",
+        "actor": "Amara",
+        "label": "Amara created circle 1: 4 people, 10 USDC each hour",
+        "hash": "aab4b21f7cef728af5c0d7eb935b4a9ab5ddf89b96b92ee2ed34a6a0b29a4c6a",
+        "ledger": 6379065,
+        "at": "2026-12-22T05:56:23.694Z"
+      },
+      {
+        "kind": "join",
+        "actor": "Bayo",
+        "label": "Bayo joined",
+        "hash": "fba1fd497331de6ffd485917a064a3e67386ce6960c2a1929d7f7c44fcb1d8b9",
+        "ledger": 6379066,
+        "at": "2026-12-22T05:56:28.155Z"
+      },
+      {
+        "kind": "join",
+        "actor": "Chika",
+        "label": "Chika joined",
+        "hash": "bb33f89f04a883f7b25b52fb08de475870d791c74366fbda6ed08b61002770b5",
+        "ledger": 6379067,
+        "at": "2026-12-22T05:56:33.678Z"
+      },
+      {
+        "kind": "join",
+        "actor": "Dami",
+        "label": "Dami joined with 4.00 USDC collateral",
+        "hash": "9f04f69292887ebe7b777a3d4eaae88724af1f6af299cfb3d17ae46d46a60f25",
+        "ledger": 6379068,
+        "at": "2026-12-22T05:56:38.138Z"
+      },
+      {
+        "kind": "confirm",
+        "actor": "Amara",
+        "label": "Amara agreed to the order, amount and dates",
+        "hash": "d2b4e48aa4e603e5f96920fd7c1faa14a6a4aaccb920c65f4cdf87d194d93159",
+        "ledger": 6379069,
+        "at": "2026-12-22T05:56:43.628Z"
+      },
+      {
+        "kind": "confirm",
+        "actor": "Bayo",
+        "label": "Bayo agreed to the order, amount and dates",
+        "hash": "e7ed64befc518ed9df78d7fa1242561b9e6e2f2a96918d04c0ec17a11db89331",
+        "ledger": 6379070,
+        "at": "2026-12-22T05:56:48.073Z"
+      },
+      {
+        "kind": "confirm",
+        "actor": "Chika",
+        "label": "Chika agreed to the order, amount and dates",
+        "hash": "fdb68d999ef331980e37b797558a995acd29dec950e6e933276e7c44b2fd65b3",
+        "ledger": 6379071,
+        "at": "2026-12-22T05:56:53.557Z"
+      },
+      {
+        "kind": "confirm",
+        "actor": "Dami",
+        "label": "Dami agreed to the order, amount and dates",
+        "hash": "8bbd0a734940227d7e6e4e3b3326c0c1075c7f77b58ceebdcfc230d767356ba0",
+        "ledger": 6379072,
+        "at": "2026-12-22T05:56:58.002Z"
+      },
+      {
+        "kind": "start",
+        "actor": "keeper",
+        "round": 1,
+        "label": "The circle started",
+        "hash": "9283d792ff04f55354cf5c88b750defc796bb0fca34c916f7968e81c463ca201",
+        "ledger": 6379073,
+        "at": "2026-12-22T05:57:03.485Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Amara",
+        "round": 1,
+        "label": "Round 1: Amara paid 10 USDC",
+        "hash": "d29ff80145db888228403686bf506274c8f6dace16953d8d3fe4fea9864c4bb6",
+        "ledger": 6379074,
+        "at": "2026-12-22T05:57:07.941Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Bayo",
+        "round": 1,
+        "label": "Round 1: Bayo paid 10 USDC",
+        "hash": "a42001f8d047379e75ad5783a6163400ffe17bc23db2ebbb25417c41a9e52680",
+        "ledger": 6379075,
+        "at": "2026-12-22T05:57:13.446Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Chika",
+        "round": 1,
+        "label": "Round 1: Chika paid 10 USDC",
+        "hash": "fd0d1f347c301fa69f3ef38b268c5fcb250cc37e9ab39f58587acdff0b01619b",
+        "ledger": 6379076,
+        "at": "2026-12-22T05:57:17.923Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Dami",
+        "round": 1,
+        "label": "Round 1: Dami paid 10 USDC",
+        "hash": "a164fe1f799fedc59bf3571d728596807a15524584a45107a93e88fadb000be4",
+        "ledger": 6379077,
+        "at": "2026-12-22T05:57:23.439Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Bayo",
+        "round": 2,
+        "label": "Round 2: Bayo paid 10 USDC",
+        "hash": "dc119bc705b698421b5377aeae1e4a1913534c383ee22d96b50200cf7f518b5a",
+        "ledger": 6379078,
+        "at": "2026-12-22T05:57:27.895Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Chika",
+        "round": 2,
+        "label": "Round 2: Chika paid 10 USDC",
+        "hash": "22719a57a40a2f115356b2cce35c834073fd1acf155b85abcc0d4cbdcca337b7",
+        "ledger": 6379079,
+        "at": "2026-12-22T05:57:33.383Z"
+      }
+    ]
+  }
+}
