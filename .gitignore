@@ -1,0 +1,29 @@
+# Rust
+target/
+**/test_snapshots/
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+.turbo/
+playwright-report/
+test-results/
+blob-report/
+.vercel
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+.stellar/
+*.pem
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
