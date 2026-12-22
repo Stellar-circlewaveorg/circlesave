@@ -84,3 +84,11 @@ describe("codec", () => {
     expect(c.roundSecs).toBe(3600n);
   });
 });
+
+describe("cursorLedger", () => {
+  it("reads the ledger from a paging cursor", async () => {
+    const { cursorLedger } = await import("../src/client.js");
+    expect(cursorLedger("0027397892733988864-0000000000")).toBe(6379069);
+    expect(cursorLedger("garbage")).toBe(Number.MAX_SAFE_INTEGER);
+  });
+});

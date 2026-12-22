@@ -165,7 +165,9 @@ export class CircleClient {
     const oldest = Math.max(health.oldestLedger ?? 1, latest.sequence - 120_000);
     const events: CircleEvent[] = [];
     let cursor: string | undefined;
-    for (let page = 0; page < 20; page++) {
+    // The node scans a limited range of ledgers per request, so a page can be short or empty while
+    // later ledgers still hold events. Keep following the cursor until it reaches the latest ledger.
+    for (let page = 0; page < 50; page++) {
       const filters = [{ type: "contract" as const, contractIds: [this.contractId], topics: circleTopicFilter(id) }];
       const res = cursor
         ? await this.server.getEvents({ filters, cursor, limit: 200 })
@@ -174,8 +176,9 @@ export class CircleClient {
         const d = decodeEvent(e);
         if (d) events.push(d);
       }
-      if (res.events.length < 200) break;
+      if (!res.cursor || res.cursor === cursor) break;
       cursor = res.cursor;
+      if (res.events.length < 200 && cursorLedger(cursor) >= res.latestLedger) break;
     }
     return { events, oldestLedger: oldest };
   }
@@ -367,6 +370,12 @@ export class CircleClient {
     }
     throw new NetworkError(`transaction not confirmed in time: ${sent.hash}`);
   }
+}
+
+/** The ledger a getEvents paging cursor points at (the cursor is a TOID: ledger in the high 32 bits). */
+export function cursorLedger(cursor: string): number {
+  const toid = cursor.split("-")[0];
+  return /^\d+$/.test(toid) ? Number(BigInt(toid) >> 32n) : Number.MAX_SAFE_INTEGER;
 }
 
 export { CircleError };
