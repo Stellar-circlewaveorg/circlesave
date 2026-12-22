@@ -168,6 +168,15 @@
         "hash": "22719a57a40a2f115356b2cce35c834073fd1acf155b85abcc0d4cbdcca337b7",
         "ledger": 6379079,
         "at": "2026-12-22T05:57:33.383Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Dami",
+        "round": 2,
+        "label": "Round 2: Dami paid 10 USDC",
+        "hash": "d48c240ba39f0afee815b1e47c1d646499267dd6dcef1e414b4362eeaaa7274e",
+        "ledger": 6379080,
+        "at": "2026-12-22T05:57:37.866Z"
       }
     ]
   }
