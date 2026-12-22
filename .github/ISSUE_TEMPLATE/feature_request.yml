@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to a working part of CircleSave.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Who needs this and why? Savings groups differ a lot; say how yours works.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What done looks like
+      description: Checkable points.
+    validations:
+      required: true
+  - type: textarea
+    id: guarantee
+    attributes:
+      label: Effect on the guarantee
+      description: Could this change let a member who paid every round get back less than they paid in? If unsure, say so.

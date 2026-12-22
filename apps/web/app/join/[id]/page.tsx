@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { equalBytes, inviteHash, parseAmount, planCircle, secretFromFragment } from "@circlesave/sdk";
-import { circleClient, frequencyKey } from "@/lib/config";
+import { circleClient, frequencyKey, TOKEN } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useCircle, useTx } from "@/lib/hooks";
 import { useWallet } from "@/lib/wallet";
@@ -46,6 +46,7 @@ export default function JoinPage() {
   if (load.state === "loading" || secret === undefined) return <Loading />;
   if (load.state === "error") return <ErrorState message={load.message} onRetry={refresh} />;
   if (!circle) return <ErrorState message={t("join.notFound")} />;
+  if (circle.token !== TOKEN.contract) return <ErrorState message={t("circle.otherToken", { token: circle.token })} />;
 
   const fk = frequencyKey(Number(circle.roundSecs));
   const frequency = fk ? t(`circle.frequency_${fk}`) : duration(Number(circle.roundSecs));

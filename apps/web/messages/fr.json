@@ -7,20 +7,16 @@
     "skip": "Aller au contenu",
     "loading": "Chargement…",
     "retry": "Réessayer",
-    "usdc": "USDC",
     "copy": "Copier",
     "copied": "Copié",
-    "close": "Fermer",
     "you": "vous",
     "round": "Tour {n}",
-    "of": "{a} sur {b}",
     "viewTx": "Voir dans l'explorateur",
     "unknownError": "Une erreur s'est produite. Veuillez réessayer.",
     "networkError": "Impossible de joindre le réseau Stellar. Vérifiez votre connexion et réessayez.",
     "notFoundTitle": "Page introuvable",
     "notFoundBody": "Il n'y a rien à cette adresse.",
-    "home": "Accueil",
-    "back": "Retour"
+    "home": "Accueil"
   },
   "nav": {
     "create": "Créer une tontine",
@@ -50,7 +46,6 @@
     "noUsdc": "Votre compte ne peut pas encore détenir d'USDC.",
     "addUsdc": "Ajouter l'USDC",
     "addingUsdc": "Ajout de l'USDC…",
-    "usdcAdded": "USDC ajouté. Vous pouvez maintenant recevoir et envoyer de l'USDC.",
     "noAccount": "Ce compte n'existe pas encore sur le réseau de test. Approvisionnez-le d'abord en XLM de test.",
     "fund": "Obtenir des XLM de test",
     "balance": "Solde : {amount} USDC",
@@ -155,7 +150,6 @@
     "memberStatus_Joined": "N'a pas encore accepté",
     "memberStatus_Active": "A accepté",
     "memberStatus_Removed": "Exclu",
-    "running_Active": "Paie",
     "paid": "A payé ce tour",
     "notPaid": "Pas encore payé",
     "received": "A touché au tour {n}",
@@ -257,7 +251,7 @@
     "ev_claimed": "{actor} a récupéré {amount} USDC",
     "ev_completed": "La tontine est terminée",
     "ev_cancelled": "La tontine a été annulée",
-    "archived": "Les données de cette tontine sont archivées sur le réseau. Toute action d'un membre les restaurera d'abord."
+    "otherToken": "Ce cercle a été créé avec un jeton autre que l'USDC de test ({token}). Cette application ne prend en charge que les cercles en USDC : elle affiche le cercle mais ne propose aucune action. Les montants ci-dessous sont dans les unités de ce jeton."
   },
   "me": {
     "title": "Mes tontines",

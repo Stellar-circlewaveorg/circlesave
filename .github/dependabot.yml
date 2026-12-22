@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      soroban:
+        patterns: ["soroban-*", "stellar-*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      next:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*"]
+      stellar:
+        patterns: ["@stellar/*", "@creit.tech/*"]
+      lint:
+        patterns: ["eslint", "@eslint/*", "typescript-eslint"]
+    ignore:
+      # typescript-eslint 8 supports TypeScript below 6.1.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

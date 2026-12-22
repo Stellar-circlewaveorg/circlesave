@@ -7,20 +7,16 @@
     "skip": "Skip to content",
     "loading": "Loading…",
     "retry": "Try again",
-    "usdc": "USDC",
     "copy": "Copy",
     "copied": "Copied",
-    "close": "Close",
     "you": "you",
     "round": "Round {n}",
-    "of": "{a} of {b}",
     "viewTx": "View on explorer",
     "unknownError": "Something went wrong. Please try again.",
     "networkError": "Could not reach the Stellar network. Check your connection and try again.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "There is nothing at this address.",
-    "home": "Go home",
-    "back": "Back"
+    "home": "Go home"
   },
   "nav": {
     "create": "Start a circle",
@@ -50,7 +46,6 @@
     "noUsdc": "Your account cannot hold USDC yet.",
     "addUsdc": "Add USDC",
     "addingUsdc": "Adding USDC…",
-    "usdcAdded": "USDC added. You can now receive and send USDC.",
     "noAccount": "This account does not exist on testnet yet. Fund it with test XLM first.",
     "fund": "Get test XLM",
     "balance": "Balance: {amount} USDC",
@@ -155,7 +150,6 @@
     "memberStatus_Joined": "Has not agreed yet",
     "memberStatus_Active": "Agreed",
     "memberStatus_Removed": "Removed",
-    "running_Active": "Paying",
     "paid": "Paid this round",
     "notPaid": "Not paid yet",
     "received": "Received in round {n}",
@@ -257,7 +251,7 @@
     "ev_claimed": "{actor} collected {amount} USDC",
     "ev_completed": "The circle completed",
     "ev_cancelled": "The circle was cancelled",
-    "archived": "This circle's data is archived on the network. Any member action will restore it first."
+    "otherToken": "This circle was created with a token other than testnet USDC ({token}). This app only supports USDC circles, so it shows the circle but offers no actions. Amounts below are in that token's units."
   },
   "me": {
     "title": "My circles",

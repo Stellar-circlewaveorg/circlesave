@@ -15,6 +15,9 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const DEPLOYMENT_FILE = join(ROOT, "deployments", "testnet.json");
 const SECRETS_FILE = join(ROOT, ".secrets", "testnet-keys.json");
 
+// Optional local settings (see .env.example). Variables already set in the environment win.
+if (existsSync(join(ROOT, ".env"))) process.loadEnvFile(join(ROOT, ".env"));
+
 export const net = TESTNET;
 export const server = new rpc.Server(net.rpcUrl);
 export const USDC = new Asset(net.usdc.code, net.usdc.issuer);

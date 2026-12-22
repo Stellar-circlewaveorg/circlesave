@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { explorerContract } from "@circlesave/sdk";
-import { CONTRACT_ID, NETWORK, frequencyKey } from "@/lib/config";
+import { CONTRACT_ID, NETWORK, TOKEN, frequencyKey } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { useCircle } from "@/lib/hooks";
 import { useWallet } from "@/lib/wallet";
@@ -59,9 +59,17 @@ export default function CirclePage() {
         </div>
       </div>
 
-      <ClaimAction {...props} />
-      {circle.status === "Forming" ? <FormingActions {...props} /> : null}
-      {circle.status === "Active" ? <ActiveActions {...props} /> : null}
+      {circle.token !== TOKEN.contract ? (
+        <Alert tone="warn" role="alert">
+          {t("circle.otherToken", { token: circle.token })}
+        </Alert>
+      ) : (
+        <>
+          <ClaimAction {...props} />
+          {circle.status === "Forming" ? <FormingActions {...props} /> : null}
+          {circle.status === "Active" ? <ActiveActions {...props} /> : null}
+        </>
+      )}
       {circle.status === "Completed" ? <Alert tone="success">{t("circle.completedLead")}</Alert> : null}
       {circle.status === "Cancelled" ? <Alert tone="info">{t("circle.cancelledLead")}</Alert> : null}
 

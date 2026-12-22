@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the contract, SDK, keeper or app does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CircleSave runs on the Stellar **testnet** and is **unaudited**. Do not report security
+        problems here: use the repository's Security tab ("Report a vulnerability") instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Contract, SDK, Keeper, Web app, Scripts or deployment, Docs]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the circle id and any transaction hash, so others can check it on the explorer.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open /circle/1\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, wallet and device (for app problems)

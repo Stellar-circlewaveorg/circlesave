@@ -7,10 +7,14 @@
  * which anyone may do, and it never holds members' money.
  * CIRCLESAVE_CONTRACT_ID overrides the contract recorded in deployments/testnet.json.
  */
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { Asset, Keypair } from "@stellar/stellar-sdk";
 import { CircleClient, formatAmount, keypairSigner, TESTNET } from "@circlesave/sdk";
 import { runKeeper } from "./keeper.js";
+
+// Optional local settings (see .env.example). Variables already set in the environment win.
+const envFile = new URL("../../../.env", import.meta.url);
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const LOW_BALANCE_XLM = 5n * 10_000_000n;
 
