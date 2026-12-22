@@ -326,7 +326,8 @@
     "kind_start": "A démarré le cercle",
     "kind_contribute": "A payé",
     "kind_settle": "A réglé le tour",
-    "kind_claim": "A récupéré"
+    "kind_claim": "A récupéré",
+    "keeper": "Keeper (tout le monde peut le faire)"
   },
   "legal": {
     "title": "Note de sécurité et mentions légales",

@@ -326,7 +326,8 @@
     "kind_start": "Started the circle",
     "kind_contribute": "Paid",
     "kind_settle": "Settled the round",
-    "kind_claim": "Collected"
+    "kind_claim": "Collected",
+    "keeper": "Keeper (anyone can do this)"
   },
   "legal": {
     "title": "Safety and legal note",

@@ -43,6 +43,7 @@ export default function DemoPage() {
     );
   }
 
+  const actor = (a: string) => (a === "keeper" ? t("demo.keeper") : a);
   const step = steps[i];
   const known = ["create", "join", "confirm", "start", "contribute", "settle", "claim"];
   const kind = known.includes(step.kind) ? step.kind : "settle";
@@ -63,7 +64,7 @@ export default function DemoPage() {
           {` · ${date(Math.floor(Date.parse(step.at) / 1000))}`}
         </p>
         <p className="mt-1 text-xl font-semibold">
-          {step.actor} — {t(`demo.kind_${kind}` as MessageKey)}
+          {actor(step.actor)} — {t(`demo.kind_${kind}` as MessageKey)}
         </p>
         <p className="mt-2 text-stone-800">{t(`demo.explain_${kind}` as MessageKey)}</p>
         <p className="mt-2 text-sm">
@@ -104,7 +105,7 @@ export default function DemoPage() {
                 aria-current={n === i ? "step" : undefined}
                 className={`w-full rounded px-2 py-1 text-left ${n === i ? "bg-emerald-100 font-semibold" : n < i ? "text-stone-500" : ""} hover:bg-stone-100`}
               >
-                {n + 1}. {s.actor} — {t(`demo.kind_${known.includes(s.kind) ? s.kind : "settle"}` as MessageKey)}
+                {n + 1}. {actor(s.actor)} — {t(`demo.kind_${known.includes(s.kind) ? s.kind : "settle"}` as MessageKey)}
                 {s.round ? ` (${t("common.round", { n: s.round })})` : ""}
               </button>
             </li>
