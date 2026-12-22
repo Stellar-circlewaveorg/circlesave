@@ -5,8 +5,8 @@
 #   scripts/deploy-testnet.sh --resume   continue the demo circle of the current deployment
 #
 # Testnet is reset from time to time; run this again afterwards. The demo
-# circle uses one-hour rounds and two missed payments, so it takes about two
-# hours of real time. Keys are kept in .secrets/ (never committed).
+# circle has three one-hour rounds that keep their schedule, so it takes about
+# three hours of real time. Keys are kept in .secrets/ (never committed).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -21,7 +21,7 @@ else
   pnpm --filter @circlesave/sdk build
 fi
 
-echo "==> Running the demo circle (about two hours; safe to stop and resume with --resume)"
+echo "==> Running the demo circle (about three hours; safe to stop and resume with --resume)"
 pnpm --filter @circlesave/scripts run demo
 
 echo "==> Smoke test"

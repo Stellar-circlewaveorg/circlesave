@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build:sdk": "pnpm --filter @circlesave/sdk run build",
-    "build": "pnpm run build:sdk && pnpm --filter web run build",
+    "build": "pnpm --filter web run build",
     "lint": "pnpm run build:sdk && pnpm -r run lint",
     "typecheck": "pnpm run build:sdk && pnpm -r run typecheck",
     "test": "pnpm run build:sdk && pnpm -r run test",
