@@ -28,3 +28,6 @@ blob-report/
 .vscode/*
 !.vscode/extensions.json
 .secrets/
+test-results/
+playwright-report/
+*.tsbuildinfo
