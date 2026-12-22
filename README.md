@@ -178,6 +178,16 @@ errors, contract tests, the Stellar CLI build and resource measurement, frozen i
 typecheck, unit tests, the production build and Playwright on every push and pull request. The live
 testnet tests run weekly in a separate workflow.
 
+**Live four-wallet run, 22 December 2026 (circle 3):** four new wallets paid 1 USDC a round. Wallet 2
+collected the pot in round 2 with 2 USDC held back, then stopped paying. Rounds 3 and 4 were settled
+after their deadlines and both missed payments were covered from that held money, so wallet 2 was
+not removed and wallets 3 and 4 still received full pots. After everyone collected, the contract
+held nothing for the circle, and every wallet that paid all four rounds ended with exactly what it
+started with (balance change 0.00 USDC). Transactions:
+[create](https://stellar.expert/explorer/testnet/tx/bcc0eb26c4911480b0f89c2da298c7361408813a0ef53be42e7f28a8693800c6),
+[round 3 settled](https://stellar.expert/explorer/testnet/tx/4c974a9f8f1c9d2d4f6908c80947dd4be0d18f1fa4a731edf6a572c304e24601),
+[round 4 settled](https://stellar.expert/explorer/testnet/tx/688436450552d9c2d122627fd4774f8e71f881b340349f7ae4c6cee4898e6f85).
+
 ## Known limits and security status
 
 - **Testnet only, unaudited.** Do not use it with real money. Report problems privately as described

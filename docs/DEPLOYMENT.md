@@ -106,8 +106,8 @@ For transparency, every circle created on the current contract so far, and why:
 | Circle | Created by | Purpose |
 |---|---|---|
 | 1 | `scripts/src/demo.ts` | The demo circle shown on `/demo` |
-| 2 | `scripts/src/e2e-testnet.ts` | A four-wallet run interrupted when the machine running it restarted; its wallet keys were only in memory, so it cannot finish as planned. The keeper settles its overdue rounds (round 3 in transaction `3eec862d6166f48c4001df9d7801f0a3222e547596897b1d75b0ddf9ba618c2e`). The script now saves its keys so a run can resume. |
-| 3 | `scripts/src/e2e-testnet.ts` | The four-wallet run with one default |
+| 2 | `scripts/src/e2e-testnet.ts` | A four-wallet run interrupted when the machine running it restarted; its wallet keys were only in memory, so it cannot finish as planned. The keeper settled its round 3 (transaction `3eec862d6166f48c4001df9d7801f0a3222e547596897b1d75b0ddf9ba618c2e`); later rounds were above the keeper's fee limit during the testnet rent spike and are left for later. The script now saves its keys so a run can resume. |
+| 3 | `scripts/src/e2e-testnet.ts` | The four-wallet run with one default. Passed on 22 December 2026 after resuming from an interruption: rounds 3 and 4 covered from what was held back from wallet 2's pot, all checks passed, nothing left in the contract (round 4 settled in `688436450552d9c2d122627fd4774f8e71f881b340349f7ae4c6cee4898e6f85`) |
 | 4 | `scripts/src/seed.ts` | A forming circle for trying the join flow |
 
 ## GitHub repository settings
