@@ -177,7 +177,60 @@
         "hash": "d48c240ba39f0afee815b1e47c1d646499267dd6dcef1e414b4362eeaaa7274e",
         "ledger": 6379080,
         "at": "2026-12-22T05:57:37.866Z"
+      },
+      {
+        "kind": "settle",
+        "actor": "keeper",
+        "round": 2,
+        "label": "Round 2 settled after the deadline",
+        "hash": "38a9d20965f99c40646119726717e122e7170d319b24ee4898886602f1a4743f",
+        "ledger": 6382046,
+        "at": "2026-12-22T10:04:48.055Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Bayo",
+        "round": 3,
+        "label": "Round 3: Bayo paid 10 USDC",
+        "hash": "0dd034fc256180dbfd0774a96d19d54005b6c87a00260b2492c7f47fa27d66a6",
+        "ledger": 6382047,
+        "at": "2026-12-22T10:04:53.567Z"
+      },
+      {
+        "kind": "contribute",
+        "actor": "Chika",
+        "round": 3,
+        "label": "Round 3: Chika paid 10 USDC",
+        "hash": "d8e8fe80797e28359ff56a7ef18e5fbeb1f4a6f422915aefdb33c626724526c8",
+        "ledger": 6382048,
+        "at": "2026-12-22T10:04:58.035Z"
+      },
+      {
+        "kind": "settle",
+        "actor": "keeper",
+        "round": 3,
+        "label": "Round 3 settled after the deadline",
+        "hash": "c8ab1e74616ac3d876305b08f04ee75866f433bc9bf4302640a47634a59b61b8",
+        "ledger": 6382770,
+        "at": "2026-12-22T11:05:08.907Z"
+      },
+      {
+        "kind": "claim",
+        "actor": "Amara",
+        "label": "Amara collected 10.00 USDC held for them",
+        "hash": "4e0caaa75366f7170115c676307930e361711f55dc942eaf4a45d2009bac7f1c",
+        "ledger": 6382771,
+        "at": "2026-12-22T11:05:13.470Z"
+      },
+      {
+        "kind": "claim",
+        "actor": "Bayo",
+        "label": "Bayo collected 20.00 USDC held for them",
+        "hash": "fc072a040843461c0404deffb8e4a8919c2d3e13b155ed1621cb3da99bf6d994",
+        "ledger": 6382772,
+        "at": "2026-12-22T11:05:18.015Z"
       }
-    ]
+    ],
+    "completedAt": "2026-12-22T11:05:18.077Z"
   }
 }
