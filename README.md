@@ -3,6 +3,7 @@
 **Rotating savings circles (ajo, esusu, susu, tanda) in USDC on Stellar, for groups who already save
 together, where a member who collects early cannot leave the others unpaid.**
 
+[![CI](https://github.com/Stellar-circlewaveorg/circlesave/actions/workflows/ci.yml/badge.svg)](https://github.com/Stellar-circlewaveorg/circlesave/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
 
 > **Testnet, unaudited.** CircleSave runs only on the Stellar test network with test money. It is
@@ -77,7 +78,7 @@ You need Node 22.12 or newer and pnpm 10 (`corepack enable`). Rust and the Stell
 only for the contract.
 
 ```bash
-git clone <this repository> circlesave
+git clone https://github.com/Stellar-circlewaveorg/circlesave.git circlesave
 cd circlesave
 pnpm install
 pnpm dev
