@@ -29,20 +29,15 @@ _To be completed by the maintainer._
 
 ## Supporting links (up to 10)
 
-Links that already work:
-
 1. Contract on the testnet explorer:
    https://stellar.expert/explorer/testnet/contract/CCEOHPKIYI3CEIH2DOZXRGKZF5SAHKU5YFKDVNQIAZU7PQDGAPYZEN4O
 2. First transaction of the demo circle (create):
    https://stellar.expert/explorer/testnet/tx/aab4b21f7cef728af5c0d7eb935b4a9ab5ddf89b96b92ee2ed34a6a0b29a4c6a
-
-Links to add once they exist (they depend on the public repository and the Vercel project):
-
-3. Live app, demo page (`/demo`)
-4. Live app, demo circle page (`/circle/1`)
-5. Repository README
-6. `docs/GUARANTEE.md` (the rule, the argument and the 20,000-circle test run)
-7. `docs/ARCHITECTURE.md`
-8. `docs/LIMITS.md` (measured resource use of the largest circle)
-9. CI runs on the main branch
-10. Keeper workflow runs (settling real testnet rounds)
+3. Live app, demo page: https://circlesave-hazel.vercel.app/demo
+4. Live app, demo circle page: https://circlesave-hazel.vercel.app/circle/1
+5. Repository README: https://github.com/Stellar-circlewaveorg/circlesave#readme
+6. The rule, the argument and the 20,000-circle test run: https://github.com/Stellar-circlewaveorg/circlesave/blob/main/docs/GUARANTEE.md
+7. Architecture: https://github.com/Stellar-circlewaveorg/circlesave/blob/main/docs/ARCHITECTURE.md
+8. Measured resource use of the largest circle: https://github.com/Stellar-circlewaveorg/circlesave/blob/main/docs/LIMITS.md
+9. CI runs on the main branch: https://github.com/Stellar-circlewaveorg/circlesave/actions/workflows/ci.yml?query=branch%3Amain
+10. Keeper workflow runs (settling real testnet rounds): https://github.com/Stellar-circlewaveorg/circlesave/actions/workflows/keeper.yml

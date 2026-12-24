@@ -14,6 +14,7 @@ together, where a member who collects early cannot leave the others unpaid.**
 
 | | |
 |---|---|
+| Live app | [circlesave-hazel.vercel.app](https://circlesave-hazel.vercel.app): [step-by-step demo](https://circlesave-hazel.vercel.app/demo), [circle 1 read from the chain](https://circlesave-hazel.vercel.app/circle/1) |
 | Contract | [`CCEOHPKIYI3CEIH2DOZXRGKZF5SAHKU5YFKDVNQIAZU7PQDGAPYZEN4O`](https://stellar.expert/explorer/testnet/contract/CCEOHPKIYI3CEIH2DOZXRGKZF5SAHKU5YFKDVNQIAZU7PQDGAPYZEN4O) |
 | Wasm hash | `3a01ed68f41db58e5aecdd70a0b8073b5ba23fab00061b48a2294581e0cd6b67` ([upload](https://stellar.expert/explorer/testnet/tx/75cc9a292bd542dfaae71c0e54d40fe2677a8cb2dea0d32c318d91efb8998dca), [deploy](https://stellar.expert/explorer/testnet/tx/f85a90531972105656563dee6b7e23a32609e1da1a0bc20f948acca2716af297)) |
 | Token | Testnet USDC [`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`](https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA) |
@@ -32,8 +33,9 @@ What happened in the demo circle, all on testnet (22 transactions, 22 December 2
 Nobody who kept paying lost anything, even though the first person to collect walked away.
 The round 3 settlement: [`c8ab1e74…`](https://stellar.expert/explorer/testnet/tx/c8ab1e74616ac3d876305b08f04ee75866f433bc9bf4302640a47634a59b61b8).
 
-Run the app locally (below) and open `/demo` for a step-by-step replay, no wallet needed, or
-`/circle/1` for the live state read from the chain.
+Open [`/demo`](https://circlesave-hazel.vercel.app/demo) for a step-by-step replay, no wallet needed, or
+[`/circle/1`](https://circlesave-hazel.vercel.app/circle/1) for the live state read from the chain. Both also work when you run
+the app locally (below).
 
 ![The demo circle's page: members, held-back money and the timeline of what happened](docs/images/circle-desktop.png)
 
